@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "studio-mcp"
+version = "0.1.0"
+description = "An MCP server that gives Claude (or any MCP client) local PDF tools and page-cited document search, sandboxed to folders you choose."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "pdf", "bm25", "claude"]
+dependencies = [
+    "mcp>=2.0,<3",
+    "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+# The pdf_add_watermark_text tool draws text with reportlab; without it the tool is not offered.
+watermark = ["reportlab>=4.0"]
+dev = ["pytest>=8.0", "reportlab>=4.0", "ruff>=0.6", "black>=24.0", "mypy>=1.10"]
+
+[project.scripts]
+studio-mcp = "studio_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dcr6174/studio-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+
+[tool.black]
+line-length = 110
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+exclude = ["^tests/", "^examples/"]
