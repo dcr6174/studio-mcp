@@ -22,7 +22,7 @@ def _page_number(token: str, n_pages: int) -> int:
     token = token.strip().lower()
     if token in ("last", "end"):
         return n_pages
-    if not token.isdigit():
+    if not token.isdecimal():
         raise PageRangeError(f"Not a page number: {token!r}")
     page = int(token)
     if page < 1:
@@ -50,6 +50,8 @@ def parse_pages(spec: str | None, n_pages: int, *, allow_duplicates: bool = Fals
             continue
         if "-" in part:
             start_s, _, end_s = part.partition("-")
+            if not start_s.strip() and not end_s.strip():
+                raise PageRangeError("A range needs a start or end page. Use 'all' for every page.")
             start = _page_number(start_s, n_pages) if start_s.strip() else 1
             end = _page_number(end_s, n_pages) if end_s.strip() else n_pages
             step = 1 if end >= start else -1

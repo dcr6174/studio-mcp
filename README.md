@@ -1,10 +1,14 @@
 # studio-mcp
 
+Use an MCP client to inspect, search and rearrange local PDFs. Start with a folder of copies and an explicit `--root`. To check the client connection, ask for the page count of one test PDF before requesting an output file.
+
+For a three-page test document, `3-1` selects pages in reverse order and `2-` selects the last two. A lone dash is invalid. Use `all` to select every page.
+
 An [MCP](https://modelcontextprotocol.io) server that gives Claude - or any MCP client - **local PDF tools and page-cited document search**, confined to the folders you choose.
 
 Ask "merge the three invoices in `~/Documents/tax` and pull out pages 2-4 of the lease" or "where do my contracts talk about termination notice?" and the work happens on your machine: no uploads, no API keys, no network. It is the tool-calling sibling of [pdf-studio.in](https://pdf-studio.in) (a private, in-browser PDF toolkit) and reuses the offline BM25 approach from [rag-qa-engine](https://github.com/dcr6174/rag-qa-engine).
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-276749) ![Tests](https://img.shields.io/badge/tests-77%20passing-276749) ![License](https://img.shields.io/badge/license-MIT-276749)
+![Python](https://img.shields.io/badge/Python-3.10%2B-276749) ![License](https://img.shields.io/badge/license-MIT-276749)
 [![CI](https://github.com/dcr6174/studio-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/dcr6174/studio-mcp/actions/workflows/ci.yml)
 
 ## What it does
@@ -193,7 +197,7 @@ git clone https://github.com/dcr6174/studio-mcp && cd studio-mcp
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest -q                                  # 77 tests, ~3 s
+pytest -q                                  # run the suite
 ruff check src tests examples && black --check src tests examples && mypy src/studio_mcp
 ```
 

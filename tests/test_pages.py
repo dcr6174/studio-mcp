@@ -57,3 +57,9 @@ def test_error_message_names_page_count():
 )
 def test_format_pages(pages, expected):
     assert format_pages(pages) == expected
+
+
+@pytest.mark.parametrize("spec", ["-", " - ", "²", "1, -"])
+def test_invalid_page_selectors_are_reported_as_page_errors(spec):
+    with pytest.raises(PageRangeError):
+        parse_pages(spec, 3)
